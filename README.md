@@ -1,10 +1,6 @@
 # Physics with TypeScript
 
-A small, deliberately simple teaching repository that shows **how a TypeScript physics engine connects to a React/Next.js frontend**.
-
-The whole project is built around one idea a beginner should be able to see at a glance:
-
-> Inputs go in → a pure physics function runs → the result renders.
+A repository to my site that shows **how a TypeScript physics engine connects to a React/Next.js frontend**.
 
 Every page is a worked example of that loop. There is no state library, no context, no animation framework, and no shared abstraction layer to read around. Open one component file and the entire data flow is in front of you.
 
@@ -12,13 +8,13 @@ Every page is a worked example of that loop. There is no state library, no conte
 
 ```
 physics/      pure TypeScript — the engine (no React, no side effects)
-components/   client components — the bridge between controls and the engine
+components/   client components — the page between controls and the engine
 app/          Next.js App Router pages — one route per topic
 ```
 
 ### `physics/` — the engine
 
-Each module is plain TypeScript: functions that take numbers and return numbers. They import nothing from React and have no side effects, so they could be unit-tested or reused anywhere.
+Each module is plain TypeScript: functions that take numbers and return numbers. They import nothing from React and have no side effects, so they could be unit tested or reused anywhere.
 
 | File | Covers |
 | --- | --- |
@@ -29,9 +25,8 @@ Each module is plain TypeScript: functions that take numbers and return numbers.
 | `materials.ts` | Stress, strain, Young modulus, Hooke's law, elastic strain energy |
 | `mechanics.ts` | SUVAT, `F = ma`, momentum, impulse, kinetic energy, work done, power, efficiency |
 
-These are the core AQA AS-level formulas — one clear, working set per topic, in SI units.
 
-### `components/` — the bridge
+### `components/`
 
 There is one client component per topic. Each one:
 
@@ -39,7 +34,7 @@ There is one client component per topic. Each one:
 - imports directly from its matching `physics/` module,
 - offers simple controls (sliders or number inputs) for the key variables,
 - shows the physics function being called with the live input values,
-- and renders the result with plain HTML or a `<canvas>` — no Three.js, no charting library.
+- and renders the result with plain HTML or a `<canvas>` so no Three.js, no charting library.
 
 | Component | Demonstrates |
 | --- | --- |
@@ -49,7 +44,7 @@ There is one client component per topic. Each one:
 | `MaterialsSimulator` | Stress–strain — force and wire dimensions in, stress / strain / Young modulus out |
 | `MechanicsSimulator` | SUVAT — `u`, `a`, `t` in; `v` and `s` out, with a displacement–time graph on a canvas |
 
-The `app/` pages do nothing but import a component and render it, so the routing layer stays out of the way of the lesson.
+The `app/` pages do nothing but import a component and render it, so the routing layer stays out of the way 
 
 ## Running it
 
@@ -68,7 +63,7 @@ npx tsc --noEmit  # type-check only
 
 ## The `RangeError` convention
 
-When a function is given a physically impossible input — a negative wavelength, a zero resistance, a frequency below the photoelectric threshold — it does **not** clamp the value or return `NaN`. It throws a `RangeError` with a message explaining what was wrong:
+When a function is given a physically impossible input ie a negative wavelength, a zero resistance, a frequency below the photoelectric threshold — it does **not** clamp the value or return `NaN`. It throws a `RangeError` with a message explaining what was wrong:
 
 ```ts
 export function photoelectronKE(freq: number, workFunction: number): number {
@@ -80,8 +75,8 @@ export function photoelectronKE(freq: number, workFunction: number): number {
 }
 ```
 
-This is a teaching choice, not an error state to be afraid of. It keeps the engine **honest**: a function only ever returns a meaningful physical answer, and the caller is forced to handle the impossible case deliberately. In the components you can see the other half of the pattern — the call sits in a `try`/`catch`, and the caught message is shown to the user. That is exactly how you would surface a validation failure in a real app.
+This is a teaching choice, not an error state . It keeps the engine legit: a function only ever returns a meaningful physical answer, and the caller is forced to handle the impossible case deliberately. In the components you can see the other half of the pattern — the call sits in a `try`/`catch`, and the caught message is shown to the user. That is exactly how you would surface a validation failure in a real app.
 
 ## About
 
-This is the open-source skeleton of **Physics with TypeScript** by Eamon. The full site lives at _(coming soon)_.
+This is the open source of **Physics with TypeScript** by me. The full site lives [here](https://physicsbyeamon.vercel.app/).
