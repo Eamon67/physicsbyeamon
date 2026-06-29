@@ -44,22 +44,7 @@ There is one client component per topic. Each one:
 | `MaterialsSimulator` | Stress–strain — force and wire dimensions in, stress / strain / Young modulus out |
 | `MechanicsSimulator` | SUVAT — `u`, `a`, `t` in; `v` and `s` out, with a displacement–time graph on a canvas |
 
-The `app/` pages do nothing but import a component and render it, so the routing layer stays out of the way 
-
-## Running it
-
-```bash
-npm install
-npm run dev
-```
-
-Then open [http://localhost:3000](http://localhost:3000).
-
-```bash
-npm run build   # production build
-npm run lint    # eslint
-npx tsc --noEmit  # type-check only
-```
+The `app/` pages do nothing but import a component and render it, so the routing layer stays out of the 
 
 ## The `RangeError` convention
 
